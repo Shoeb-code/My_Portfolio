@@ -96,7 +96,7 @@ export default function Hero({ scrollToContact }: HeroProps) {
     { label: "React & Next.js", desc: "Frontend Stack", icon: <Layers size={18} className="text-[#64D2FF]" /> },
     { label: "Node.js", desc: "Runtime & APIs", icon: <Server size={18} className="text-[#30D158]" /> },
     { label: "REST APIs", desc: "Integration Layer", icon: <Code2 size={18} className="text-[#BF5AF2]" /> },
-    { label: "B.Tech CSE", desc: "Jamia Millia Islamia", icon: <Braces size={18} className="text-[#F5F5F7]" /> }
+    { label: "B.Tech", desc: "Jamia Millia Islamia", icon: <Braces size={18} className="text-[#F5F5F7]" /> }
   ];
 
   return (
