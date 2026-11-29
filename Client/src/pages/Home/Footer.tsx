@@ -13,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#000000] py-12 px-6 relative z-10 select-none">
+    <footer className="border-t border-white/[0.08] bg-[#000000] py-12 px-6 relative z-10 select-none" role="contentinfo">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         
         {/* Logo */}
@@ -21,12 +21,11 @@ export default function Footer() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="text-xs font-bold text-[#F5F5F7] cursor-pointer select-none flex items-center gap-2"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2997FF]" />
-          <span>Shoeb Khan • Software Engineer</span>
+          <span>Shoeb Khan • Software Developer</span>
         </div>
 
-        {/* Navigation Anchors */}
-        <div className="flex flex-wrap justify-center gap-5 text-xs text-[#86868B] font-mono">
+        {/* Navigation */}
+        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-5 text-xs text-[#86868B] font-mono">
           <button onClick={() => handleNavClick("about")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">About</button>
           <button onClick={() => handleNavClick("skills")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">Skills</button>
           <button onClick={() => handleNavClick("dsa")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">DSA</button>
@@ -34,7 +33,7 @@ export default function Footer() {
           <button onClick={() => handleNavClick("projects")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">Projects</button>
           <button onClick={() => handleNavClick("experience")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">Experience</button>
           <button onClick={() => handleNavClick("contact")} className="hover:text-[#F5F5F7] transition-colors cursor-pointer">Contact</button>
-        </div>
+        </nav>
 
         {/* Social / Copyright */}
         <div className="flex flex-col items-center md:items-end gap-2 text-center md:text-right">
@@ -67,7 +66,7 @@ export default function Footer() {
           </div>
           
           <p className="text-[10px] text-[#86868B] font-mono">
-            &copy; {currentYear} Shoeb Khan. Designed with Apple &amp; Swiss aesthetics.
+            &copy; {currentYear} Shoeb Khan. All rights reserved.
           </p>
         </div>
 

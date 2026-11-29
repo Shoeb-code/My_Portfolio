@@ -84,6 +84,21 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             )}
           </div>
 
+          {/* Key Features */}
+          <div className="space-y-1.5 pt-1">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#86868B]">
+              Key Features
+            </span>
+            <ul className="space-y-1">
+              {project.features.slice(0, 3).map((feat, fIdx) => (
+                <li key={fIdx} className="text-xs text-[#A1A1A6] flex items-start gap-2">
+                  <span className="text-[#2997FF] font-bold">›</span>
+                  <span className="line-clamp-1">{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Compact Action CTAs */}
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <button
@@ -147,8 +162,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="relative overflow-hidden aspect-[16/10] bg-[#000000]">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title} - Web Application Architecture by Shoeb Khan`}
                 loading="lazy"
+                width={800}
+                height={500}
                 className="w-full h-full object-cover object-top group-hover/viewport:scale-105 transition-transform duration-500 ease-out"
               />
               

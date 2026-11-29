@@ -230,7 +230,6 @@ export default function DSASection() {
                 </div>
 
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#30D158]/10 border border-[#30D158]/30 text-[11px] font-mono text-[#30D158]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
                   Active
                 </span>
               </div>

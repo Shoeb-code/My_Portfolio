@@ -3,6 +3,8 @@ import {
   SiTypescript, 
   SiNextdotjs, 
   SiTailwindcss, 
+  SiPython,
+  SiFastapi,
   SiNodedotjs, 
   SiExpress, 
   SiMongodb, 
@@ -21,6 +23,8 @@ interface TechItem {
 
 export default function TechMarquee() {
   const techList: TechItem[] = [
+    { name: "Python", icon: <SiPython className="text-[#3776AB]" size={15} /> },
+    { name: "FastAPI", icon: <SiFastapi className="text-[#05998B]" size={15} /> },
     { name: "React 19", icon: <SiReact className="text-[#61DAFB]" size={15} /> },
     { name: "TypeScript", icon: <SiTypescript className="text-[#3178C6]" size={15} /> },
     { name: "Next.js", icon: <SiNextdotjs className="text-white" size={15} /> },

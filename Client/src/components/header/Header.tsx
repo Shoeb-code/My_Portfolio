@@ -80,7 +80,6 @@ export default function Header({ scrollToContact }: HeaderProps) {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-base sm:text-lg font-bold tracking-tight text-[#F5F5F7] cursor-pointer select-none flex items-center gap-2"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2997FF]" />
             <span>Shoeb<span className="text-[#86868B] font-normal">.dev</span></span>
           </div>
 

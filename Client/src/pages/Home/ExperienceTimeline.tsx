@@ -11,7 +11,8 @@ import {
   Cpu, 
   CheckCircle2,
   Briefcase,
-  Database
+  Database,
+  Bot
 } from "lucide-react";
 
 interface KeyMetric {
@@ -56,13 +57,64 @@ export default function ExperienceTimeline() {
   const experiences: ExperienceItem[] = [
     {
       id: "01",
+      role: "Software Development Engineer (SDE-1)",
+      company: "Leaden.ai",
+      location: "Remote",
+      period: "November 2026 – Present",
+      status: "Current",
+      accentColor: "#2997FF",
+      accentBorder: "border-[#2997FF]",
+      summary: "Working on an AI-powered information discovery and web scraping platform built using FastAPI. Developing backend services for data extraction from multiple online sources including LinkedIn, YouTube, news websites, articles, and blogs.",
+      metrics: [
+        { label: "Platform", value: "AI Discovery", icon: Bot },
+        { label: "Framework", value: "FastAPI", icon: Cpu },
+        { label: "Domain", value: "Web Scraping", icon: Database }
+      ],
+      deliverables: [
+        {
+          title: "FastAPI Backend Services",
+          description: "Developing and maintaining FastAPI-based backend services for information discovery and web scraping workflows."
+        },
+        {
+          title: "Data Extraction Pipelines",
+          description: "Building scraping and data extraction workflows to collect information from LinkedIn, YouTube, news websites, articles, and blogs."
+        },
+        {
+          title: "Firecrawl Integration",
+          description: "Integrating Firecrawl for web crawling, scraping, and content extraction across multiple online sources."
+        },
+        {
+          title: "YouTube Metadata Extraction",
+          description: "Working with yt-dlp for YouTube video and metadata extraction as part of the information discovery pipeline."
+        },
+        {
+          title: "API Development",
+          description: "Developing API endpoints to process, retrieve, and structure extracted information for the platform."
+        },
+        {
+          title: "Backend Architecture",
+          description: "Working on backend architecture, API integration, data processing, and error handling for the scraping platform."
+        }
+      ],
+      skills: [
+        "Python",
+        "FastAPI",
+        "Firecrawl",
+        "yt-dlp",
+        "REST APIs",
+        "Web Scraping",
+        "Data Extraction"
+      ]
+    },
+    {
+      id: "02",
       role: "Software Developer Intern",
       company: "Jetquins",
       location: "Remote",
       period: "Jul 2026 – Oct 2026",
       status: "Completed",
-      accentColor: "#2997FF",
-      accentBorder: "border-[#2997FF]",
+      accentColor: "#30D158",
+      accentBorder: "border-[#30D158]",
       summary: "Engineered core modules for BrillSign, a decentralized e-signature SaaS platform, spanning secure APIs, PostgreSQL schemas, and responsive React workflows.",
       metrics: [
         { label: "Product", value: "BrillSign", icon: Cpu },
@@ -110,14 +162,14 @@ export default function ExperienceTimeline() {
       ]
     },
     {
-      id: "02",
+      id: "03",
       role: "Software Developer Intern",
       company: "onNextWeb",
       location: "Remote",
       period: "Dec 2025 – Apr 2026",
       status: "Completed",
-      accentColor: "#30D158",
-      accentBorder: "border-[#30D158]",
+      accentColor: "#BF5AF2",
+      accentBorder: "border-[#BF5AF2]",
       summary: "Engineered scalable MERN backend services, JWT-secured RESTful endpoints, and optimized MongoDB query aggregations for production traffic.",
       metrics: [
         { label: "API Latency", value: "35% Faster", icon: Zap },
@@ -141,14 +193,14 @@ export default function ExperienceTimeline() {
       skills: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "REST APIs", "System Design", "Aggregation Pipelines"]
     },
     {
-      id: "03",
+      id: "04",
       role: "Frontend Engineer Intern",
       company: "CodeFast Platform",
       location: "New Delhi, India",
       period: "Mar 2025 – Jun 2025",
       status: "Completed",
-      accentColor: "#BF5AF2",
-      accentBorder: "border-[#BF5AF2]",
+      accentColor: "#FFD60A",
+      accentBorder: "border-[#FFD60A]",
       summary: "Engineered type-safe design systems, client state architecture, and interactive web experiences with 60fps animations.",
       metrics: [
         { label: "UX Engagement", value: "+40% Growth", icon: TrendingUp },
@@ -185,7 +237,7 @@ export default function ExperienceTimeline() {
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:32px_32px] opacity-35" />
       </div>
 
-      {/* Expanded Full Width (max-w-7xl) for Spacious Premium Cards */}
+      {/* Expanded Full Width */}
       <div className="relative z-10 max-w-7xl mx-auto space-y-16 sm:space-y-24">
         
         {/* Section Header */}
@@ -207,7 +259,7 @@ export default function ExperienceTimeline() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-[#86868B] text-[15px] sm:text-lg leading-relaxed"
           >
-            Demonstrated engineering expertise in full-stack architecture, API security, and high-performance client systems.
+            Professional engineering experience across backend development, full-stack architecture, API security, and AI-powered platforms.
           </motion.p>
         </div>
 
@@ -288,7 +340,7 @@ export default function ExperienceTimeline() {
                               </div>
                               <div className="text-xs font-mono text-[#86868B] flex items-center gap-1 mt-0.5">
                                 <Briefcase size={11} className="text-[#2997FF]" />
-                                Engineering Milestone
+                                {exp.status === "Current" ? "Active Role" : "Engineering Milestone"}
                               </div>
                             </div>
                           </div>
@@ -344,7 +396,7 @@ export default function ExperienceTimeline() {
                       <div className="pt-5 space-y-3">
                         <h4 className="text-xs font-mono uppercase tracking-wider text-[#86868B] flex items-center gap-1.5">
                           <CheckCircle2 size={13} className="text-[#30D158]" />
-                          Key Architectural Deliverables
+                          Key Deliverables
                         </h4>
                         
                         <div className="space-y-2.5">

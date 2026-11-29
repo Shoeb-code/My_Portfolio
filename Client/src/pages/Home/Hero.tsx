@@ -10,7 +10,8 @@ import {
   Layers, 
   Server, 
   Braces, 
-  Award
+  Award,
+  Eye
 } from "lucide-react";
 
 interface HeroProps {
@@ -20,10 +21,10 @@ interface HeroProps {
 // Typing animation component
 function TypingAnimation() {
   const words = [
-    "Full-Stack Software Engineer",
-    "MERN & TypeScript Specialist",
-    "High-Concurrency Node Backend",
-    "Kinetic React & Mobile Architect"
+    "Python & FastAPI Developer",
+    "Backend & API Engineer",
+    "React & Next.js Developer",
+    "Web Scraping & Automation Specialist"
   ];
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
@@ -80,13 +81,22 @@ export default function Hero({ scrollToContact }: HeroProps) {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [spotlightX, spotlightY]);
 
+  const scrollToProjects = () => {
+    const section = document.getElementById("projects");
+    if (section) {
+      const yOffset = -80;
+      const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   const metrics = [
     { label: "520+ Solved", desc: "LeetCode DSA", icon: <Award size={18} className="text-[#FFD60A]" /> },
-    { label: "MERN + TS", desc: "Full-Stack Core", icon: <Layers size={18} className="text-[#2997FF]" /> },
-    { label: "React 19", desc: "Kinetic UI/UX", icon: <Cpu size={18} className="text-[#64D2FF]" /> },
-    { label: "Node.js", desc: "High-Throughput", icon: <Server size={18} className="text-[#30D158]" /> },
-    { label: "REST APIs", desc: "Stateless Security", icon: <Code2 size={18} className="text-[#BF5AF2]" /> },
-    { label: "B.Tech Engineering", desc: "Jamia Millia Islamia", icon: <Braces size={18} className="text-[#F5F5F7]" /> }
+    { label: "Python & FastAPI", desc: "Backend Core", icon: <Cpu size={18} className="text-[#2997FF]" /> },
+    { label: "React & Next.js", desc: "Frontend Stack", icon: <Layers size={18} className="text-[#64D2FF]" /> },
+    { label: "Node.js", desc: "Runtime & APIs", icon: <Server size={18} className="text-[#30D158]" /> },
+    { label: "REST APIs", desc: "Integration Layer", icon: <Code2 size={18} className="text-[#BF5AF2]" /> },
+    { label: "B.Tech CSE", desc: "Jamia Millia Islamia", icon: <Braces size={18} className="text-[#F5F5F7]" /> }
   ];
 
   return (
@@ -112,30 +122,29 @@ export default function Hero({ scrollToContact }: HeroProps) {
         {/* Main 2-Column Hero Grid */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center py-6">
           
-          {/* Left Column: Swiss Editorial Copy (7 cols) */}
+          {/* Left Column: Editorial Copy (7 cols) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left space-y-7">
             
-            {/* Monospace Pill */}
+            {/* Role Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[#86868B] text-xs sm:text-sm font-mono tracking-wide"
             >
-              <span className="w-2 h-2 rounded-full bg-[#30D158]" />
-              Full-Stack Software Engineer
+              Software Developer
             </motion.div>
 
-            {/* Apple Keynote Style Headline */}
+            {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05 }}
               className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-bold tracking-tight text-[#F5F5F7] leading-[1.05]"
             >
-              Building digital <br />
+              Shoeb Khan <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D1D1D6] to-[#86868B]">
-                products that scale.
+                Software Developer
               </span>
             </motion.h1>
 
@@ -146,21 +155,21 @@ export default function Hero({ scrollToContact }: HeroProps) {
               transition={{ duration: 0.4, delay: 0.15 }}
               className="text-lg sm:text-2xl text-[#86868B] font-mono"
             >
-              Specializing as <TypingAnimation />
+              <TypingAnimation />
             </motion.div>
 
-            {/* Bio Description (16px/17px) */}
+            {/* Bio Description */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-base sm:text-lg text-[#86868B] leading-relaxed max-w-2xl"
             >
-              Hi, I’m <strong className="text-[#F5F5F7] font-semibold">Shoeb Khan</strong>. 
-              I engineer high-performance web applications, robust backends, and kinetic user interfaces. I bridge complex architectural logic with deliberate, refined interface design.
+              Hi, I'm <strong className="text-[#F5F5F7] font-semibold">Shoeb Khan</strong>. 
+              I develop backend services, full-stack applications, and APIs using Python, FastAPI, React, and Node.js. I focus on building reliable, scalable software with clean architecture.
             </motion.p>
 
-            {/* Apple Style CTAs */}
+            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -168,11 +177,11 @@ export default function Hero({ scrollToContact }: HeroProps) {
               className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto"
             >
               <button
-                onClick={scrollToContact}
+                onClick={scrollToProjects}
                 className="px-7 py-3.5 rounded-full bg-[#F5F5F7] text-black font-semibold text-sm sm:text-base hover:bg-[#E5E5EA] active:scale-95 transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-lg"
               >
-                <span>Get in Touch</span>
-                <ArrowRight size={16} />
+                <Eye size={16} />
+                <span>View Projects</span>
               </button>
 
               <a
@@ -182,9 +191,17 @@ export default function Hero({ scrollToContact }: HeroProps) {
                 rel="noreferrer"
                 className="px-6 py-3.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 text-[#F5F5F7] text-sm sm:text-base font-medium transition-all duration-200 flex items-center gap-2 cursor-pointer"
               >
-                <span>Curriculum Vitae</span>
+                <span>Download Resume</span>
                 <Download size={15} className="text-[#86868B]" />
               </a>
+
+              <button
+                onClick={scrollToContact}
+                className="px-6 py-3.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 text-[#F5F5F7] text-sm sm:text-base font-medium transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              >
+                <span>Contact Me</span>
+                <ArrowRight size={15} className="text-[#86868B]" />
+              </button>
 
               {/* Social links */}
               <div className="flex items-center gap-2.5 pl-2">
@@ -210,40 +227,40 @@ export default function Hero({ scrollToContact }: HeroProps) {
             </motion.div>
           </div>
 
-          {/* Right Column: Swiss Architectural Monolith Card (5 cols) */}
+          {/* Right Column: Profile Card (5 cols) */}
           <div className="lg:col-span-5 flex justify-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="w-full max-w-md rounded-3xl bg-[#0A0A0C]/90 border border-white/[0.08] p-8 shadow-2xl backdrop-blur-2xl relative overflow-hidden"
+              className="w-full max-w-md rounded-3xl bg-[#0A0A0C]/90 border border-white/[0.08] p-6 sm:p-7 shadow-2xl backdrop-blur-2xl relative overflow-hidden"
             >
-              {/* Top Telemetry Header */}
+              {/* Top Header */}
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.06] text-xs font-mono text-[#86868B]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#30D158]" />
                   <span>CORE SPECS</span>
                 </div>
-                <span>Node.js • React • TypeScript</span>
+                <span>Python • React • Node.js</span>
               </div>
 
-              {/* Center Monogram Graphic */}
-              <div className="py-8 flex flex-col items-center justify-center relative">
-                <div className="w-32 h-32 rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/10 flex flex-col items-center justify-center relative shadow-inner">
-                  <span className="text-5xl font-extrabold tracking-tight text-[#F5F5F7] select-none">
-                    SK
-                  </span>
-                  <span className="text-[10px] font-mono text-[#86868B] tracking-[0.2em] mt-1.5">
-                    ENGINEER
-                  </span>
+              {/* Center Profile Image */}
+              <div className="py-2 flex flex-col items-center justify-center relative">
+                <div className="relative w-72 h-72 sm:w-[345px] sm:h-[345px] rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_55px_rgba(41,151,255,0.4)] group/img">
+                  <img
+                    src="/profile.jpg"
+                    alt="Shoeb Khan - Software Developer"
+                    width={345}
+                    height={345}
+                    className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
+                  />
                 </div>
               </div>
 
-              {/* Stack Telemetry Chips */}
+              {/* Info Chips */}
               <div className="space-y-2.5 pt-2">
                 <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.04] flex items-center justify-between text-sm">
                   <span className="text-[#86868B] font-mono text-xs">Primary Domain</span>
-                  <span className="font-semibold text-[#F5F5F7]">Full-Stack Systems</span>
+                  <span className="font-semibold text-[#F5F5F7]">Backend & Full-Stack</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.04] flex items-center justify-between text-sm">
                   <span className="text-[#86868B] font-mono text-xs">Algorithmic Solves</span>
@@ -259,7 +276,7 @@ export default function Hero({ scrollToContact }: HeroProps) {
 
         </div>
 
-        {/* Bottom Metrics Bar (Compact Swiss Grid) */}
+        {/* Bottom Metrics Bar */}
         <div className="pt-14 mt-10 border-t border-white/[0.06]">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {metrics.map((metric, i) => (

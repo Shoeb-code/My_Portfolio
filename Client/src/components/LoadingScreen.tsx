@@ -30,7 +30,6 @@ export default function LoadingScreen() {
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="text-2xl font-bold tracking-tight text-[#F5F5F7] flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-[#2997FF]" />
               <span>Shoeb<span className="text-[#86868B] font-normal">.dev</span></span>
             </motion.div>
           </div>

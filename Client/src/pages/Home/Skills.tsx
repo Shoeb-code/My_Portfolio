@@ -20,6 +20,8 @@ import {
   SiTailwindcss, 
   SiFramer, 
   SiRedux, 
+  SiPython,
+  SiFastapi,
   SiNodedotjs, 
   SiExpress, 
   SiMongodb, 
@@ -28,6 +30,7 @@ import {
   SiPrisma, 
   SiDocker, 
   SiGit, 
+  SiBitbucket,
   SiPostman, 
   SiVite, 
   SiJsonwebtokens 
@@ -133,10 +136,26 @@ export default function Skills() {
       id: "backend",
       number: "02",
       title: "Runtime & API Layer",
-      tagline: "Distributed Systems & REST Architecture",
+      tagline: "Python, FastAPI, Node & REST Architecture",
       icon: <Cpu size={18} className="text-[#30D158]" />,
       accent: "#30D158",
       skills: [
+        {
+          name: "Python",
+          category: "Backend Language",
+          icon: <SiPython className="text-[#3776AB]" size={20} />,
+          brandColor: "#3776AB",
+          proficiency: 95,
+          highlight: "Async Programming, Data Pipelines, Scraping"
+        },
+        {
+          name: "FastAPI",
+          category: "Web Framework",
+          icon: <SiFastapi className="text-[#05998B]" size={20} />,
+          brandColor: "#05998B",
+          proficiency: 94,
+          highlight: "Async APIs, Pydantic, High Concurrency"
+        },
         {
           name: "Node.js",
           category: "V8 Server Runtime",
@@ -238,6 +257,14 @@ export default function Skills() {
           highlight: "Git Workflow, Branching & CI Pipelines"
         },
         {
+          name: "Bitbucket",
+          category: "Repository & Code Review",
+          icon: <SiBitbucket className="text-[#0052CC]" size={20} />,
+          brandColor: "#0052CC",
+          proficiency: 90,
+          highlight: "PR Workflows, Code Review, Pipelines"
+        },
+        {
           name: "Vite",
           category: "Build Tool",
           icon: <SiVite className="text-[#646CFF]" size={20} />,
@@ -285,14 +312,14 @@ export default function Skills() {
     {
       step: "04",
       title: "API Runtime",
-      tech: "Node / Express",
+      tech: "FastAPI / Node",
       icon: Server,
       accent: "#BF5AF2"
     },
     {
       step: "05",
-      title: "Cache Engine",
-      tech: "Redis Memory",
+      title: "Scraping & Cache",
+      tech: "Firecrawl / Redis",
       icon: Zap,
       accent: "#2997FF"
     },
@@ -508,7 +535,6 @@ export default function Skills() {
             </div>
 
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-[#30D158] w-fit">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
               Continuous Circuit Flow
             </span>
           </div>

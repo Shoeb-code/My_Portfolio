@@ -229,7 +229,6 @@ export default function Contact({ innerRef }: ContactProps) {
 
               <div className="mt-4 pt-4 border-t border-white/[0.05] flex items-center justify-between text-xs font-mono text-[#86868B]">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#30D158]" />
                   Available for technical inquiries
                 </span>
                 <span>WhatsApp</span>

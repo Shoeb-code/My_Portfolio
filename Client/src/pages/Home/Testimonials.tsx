@@ -263,7 +263,6 @@ export default function Testimonials() {
         {/* Executive Verification Guarantee Strip */}
         <div className="p-3.5 sm:p-4 rounded-xl bg-[#0A0A0C] border border-white/[0.06] flex flex-wrap items-center justify-center sm:justify-between gap-3 text-center sm:text-left text-[11px] font-mono text-[#86868B]">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
             <span className="text-[#F5F5F7] font-medium">100% Verified Production Delivery</span>
           </div>
 

@@ -22,7 +22,7 @@ export default function Services() {
       number: "01",
       title: "Full-Stack Web Architecture",
       tagline: "End-to-end production web applications with robust backend foundations and fluid interfaces.",
-      capabilities: ["React 19 & Next.js", "Node & Express", "State Hydration"],
+      capabilities: ["React 19 & Next.js", "Python & Node", "State Hydration"],
       icon: Globe,
       accent: "#2997FF"
     },
@@ -38,15 +38,15 @@ export default function Services() {
       number: "03",
       title: "Secure Backend & REST APIs",
       tagline: "High-throughput API endpoints with enterprise token security, rate-limiting, and middleware guards.",
-      capabilities: ["JWT Auth Pipelines", "RBAC Security", "Structured Logging"],
+      capabilities: ["FastAPI & Express", "JWT Auth Pipelines", "Structured Logging"],
       icon: Cpu,
       accent: "#30D158"
     },
     {
       number: "04",
-      title: "Database Engineering & Cache",
-      tagline: "Optimized schemas, compound indexing, and aggregation pipelines engineered for zero latency.",
-      capabilities: ["MongoDB Pipelines", "PostgreSQL", "Redis Caching"],
+      title: "Data Extraction & Scraping",
+      tagline: "Intelligent web crawling, YouTube metadata extraction, and multi-source data processing pipelines.",
+      capabilities: ["Firecrawl Workflows", "yt-dlp Extraction", "MongoDB & SQL"],
       icon: Database,
       accent: "#FF9F0A"
     }

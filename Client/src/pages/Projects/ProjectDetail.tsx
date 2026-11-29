@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -44,6 +44,35 @@ export default function ProjectDetail() {
 
   // Lightbox modal state for full-screen screenshot inspection
   const [activeLightboxImg, setActiveLightboxImg] = useState<string | null>(null);
+
+  // Dynamic SEO title, description & canonical URL
+  useEffect(() => {
+    if (project) {
+      document.title = `${project.title} | Shoeb Khan — Software Developer`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute("content", `${project.title}: ${project.description}`);
+      }
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.setAttribute("href", `https://shoeb-03-portfolio.vercel.app/projects/${project.slug}`);
+      }
+    }
+    return () => {
+      document.title = "Shoeb Khan | Software Developer | Python, FastAPI & React";
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          "content",
+          "Explore Shoeb Khan's software development portfolio, featuring Python, FastAPI, React, Next.js, backend development, web scraping, API development and AI-powered applications."
+        );
+      }
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.setAttribute("href", "https://shoeb-03-portfolio.vercel.app/");
+      }
+    };
+  }, [project]);
 
   // Compute other projects for bottom navigation
   const projectKeys = Object.keys(projects);
@@ -206,12 +235,10 @@ export default function ProjectDetail() {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-[#D1D1D6] bg-white/[0.04] border border-white/[0.08]">
                 {isLive ? (
                   <>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
                     <span>Live Production</span>
                   </>
                 ) : (
                   <>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFD60A]" />
                     <span>Full-Stack Build</span>
                   </>
                 )}
@@ -309,7 +336,9 @@ export default function ProjectDetail() {
                 <div className="relative aspect-[16/10] bg-[#000000] overflow-hidden">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} - Full-Stack Architecture Showcase by Shoeb Khan`}
+                    width={1200}
+                    height={750}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/60 via-transparent to-transparent opacity-40 group-hover:opacity-15 transition-opacity pointer-events-none" />
@@ -554,8 +583,10 @@ export default function ProjectDetail() {
                     <div className="relative aspect-[16/10] bg-[#000000] overflow-hidden">
                       <img
                         src={img}
-                        alt={caption}
+                        alt={`${caption} - ${project.title} Interface by Shoeb Khan`}
                         loading="lazy"
+                        width={800}
+                        height={500}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                       <div className="absolute inset-0 bg-[#000000]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
