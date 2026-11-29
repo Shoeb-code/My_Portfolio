@@ -79,12 +79,12 @@ export default function About() {
     {
       title: "Backend & Systems",
       icon: <Cpu size={16} className="text-[#30D158]" />,
-      skills: ["Node.js", "Express.js", "RESTful APIs", "JWT Security", "System Design", "Microservices"]
+      skills: ["Python", "FastAPI", "Node.js", "Express.js", "RESTful APIs", "JWT Security"]
     },
     {
       title: "Databases & DevOps",
       icon: <Terminal size={16} className="text-[#BF5AF2]" />,
-      skills: ["MongoDB", "PostgreSQL", "Git / GitHub", "Vite", "Docker", "Postman"]
+      skills: ["MongoDB", "PostgreSQL", "Redis", "Git / GitHub", "Docker", "Postman"]
     }
   ];
 
@@ -149,15 +149,15 @@ export default function About() {
               {/* Title & Core narrative */}
               <div className="space-y-3">
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#F5F5F7] tracking-tight leading-snug">
-                  Engineering Scalable Systems with Structural Precision.
+                  Engineering Reliable Software with Clean Architecture.
                 </h3>
                 
                 <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed">
-                  Full-Stack Software Developer focused on bridging high-throughput backend infrastructure with intuitive, kinetic client-side interfaces.
+                  As a Software Developer, Python Developer, and React &amp; Next.js Engineer, I build scalable backend services, full-stack applications, and data extraction workflows using Python, FastAPI, React, Next.js, and Node.js.
                 </p>
 
                 <p className="text-xs sm:text-sm font-mono text-[#86868B] leading-relaxed">
-                  Specializing in secure multi-tier REST APIs, optimized MongoDB schemas, and 60 FPS component architectures engineered for scale.
+                  Specializing in FastAPI backend services, REST APIs, web scraping workflows (Firecrawl, yt-dlp), and database modeling with MongoDB and PostgreSQL.
                 </p>
               </div>
 
@@ -281,7 +281,6 @@ export default function About() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2997FF]" />
               <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F5F5F7] font-semibold">
                 Core Engineering Philosophy
               </h3>
